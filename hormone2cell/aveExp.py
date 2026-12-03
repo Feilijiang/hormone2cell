@@ -219,6 +219,7 @@ def compute_aveExp_by_category(
     sc_sn_col: str = "suspension_type",
     celltype_col: str = "Celltype",
     tissue_col: str ='Tissue',
+    # donor_col: str = None
 ) -> pd.DataFrame:
     """
     Integrated workflow for average expression analysis by category (`cell` / `nucleus`).
@@ -236,7 +237,22 @@ def compute_aveExp_by_category(
     adata = check_count_data(adata)
     adata = _ensure_csr_x(adata)
     ## add a tissue level unique columns
-    adata.obs['Celltype_tissue']=adata.obs[tissue_col].astype('str')+'____'+adata.obs[celltype_col].astype('str')
+    # if donor_col is None:
+    # adata.obs['Celltype_tissue'] = (
+    #     adata.obs[tissue_col].astype(str) + '____' +
+    #     adata.obs[celltype_col].astype(str)
+    # )
+    # else:
+    #     adata.obs['Celltype_tissue'] = (
+    #         adata.obs[tissue_col].astype(str) + '____' +
+    #         adata.obs[celltype_col].astype(str) + '____' +
+    #         adata.obs[donor_col].astype(str)
+    #     )
+    
+    adata.obs['Celltype_tissue'] = (
+        adata.obs[tissue_col].astype(str) + '____' +
+        adata.obs[celltype_col].astype(str)
+    )
     #celltype_tissue_col='Celltype_tissue'
     adata = _map_celltype_tissue_to_cluster(adata, 'Celltype_tissue') 
 

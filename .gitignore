@@ -1,0 +1,31 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Package installation
+*.egg-info/
+build/
+dist/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Local environment
+environment_before_decoupler.yml
+.env
+.venv/
+
+# Local research data
+/data/
+/results/
+*.h5ad
+*.h5
+*.loom
+*.rds
+*.rdata
+
+# IDE settings
+.vscode/
+.idea/
