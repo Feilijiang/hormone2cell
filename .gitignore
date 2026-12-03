@@ -29,3 +29,4 @@ environment_before_decoupler.yml
 # IDE settings
 .vscode/
 .idea/
+/notebooks/
